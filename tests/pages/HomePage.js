@@ -9,7 +9,8 @@ class HomePage {
   }
 
     async navigateToLoginPage() {
-        await this.page.goto('https://sweetshop.vivrichards.co.uk/');
+        await this.page.goto('https://sweetshop.vivrichards.co.uk/', 
+            { waitUntil: "domcontentloaded" });
         await this.loginLink.click();
     }
 }

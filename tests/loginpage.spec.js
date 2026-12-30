@@ -10,6 +10,10 @@ test.describe('Login Page Tests - Positive', () => {
         await homePage.navigateToLoginPage();
     });
 
+    test.afterEach(async ({ page }) => {
+        await page.close();
+    });
+
 
     test('Client can login with valid credentials', async ({ page }) => {
 
@@ -19,6 +23,8 @@ test.describe('Login Page Tests - Positive', () => {
         const dashboardPage = new DashboardPage(page);
         await expect(dashboardPage.dashboardHeader).toHaveText('Your Account');
         await expect(dashboardPage.emailAddress).toHaveText('oneorder@sweetshop.local');
+
+        await dashboardPage.logout();
         
     });
 });
