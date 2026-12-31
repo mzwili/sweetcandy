@@ -17,6 +17,9 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
+      env:
+        SWEETSHOP_USER_EMAIL: ${{ secrets.SWEETSHOP_USER_EMAIL }}
+        SWEETSHOP_USER_PASSWORD: ${{ secrets.SWEETSHOP_USER_PASSWORD }}
       run: npx playwright test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
