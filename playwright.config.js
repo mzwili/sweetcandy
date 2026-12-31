@@ -35,10 +35,10 @@ export default defineConfig({
     headless: true,
 
     /*video settings  */
-    // video: 'retain-on-failure',
-    // launchOptions: {
-    //   slowMo: 1000,
-    // },
+    video: 'retain-on-failure',
+    launchOptions: {
+      slowMo: 1000,
+    },
   },
 
   /* Configure projects for major browsers */

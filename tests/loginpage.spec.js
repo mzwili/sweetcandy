@@ -1,7 +1,10 @@
-import { test, expect } from '@playwright/test';
+const { expect } = require('@playwright/test');
+const { test } = require('./fixtures/userfixtures');
+
 const { HomePage } = require('./pages/HomePage');
 const { LoginPage } = require('./pages/LoginPage');
 const { DashboardPage } = require('./pages/DashboardPage');
+
 
 test.describe('Login Page Tests - Positive', () => {
     
@@ -11,20 +14,19 @@ test.describe('Login Page Tests - Positive', () => {
     });
 
     test.afterEach(async ({ page }) => {
-        await page.close();
+        const dashboardPage = new DashboardPage(page);
+        await dashboardPage.logout();
     });
 
 
-    test('Client can login with valid credentials', async ({ page }) => {
+    test('Client can login with valid credentials', async ({ page, users }) => {
 
         const loginPage = new LoginPage(page);
-        await loginPage.login('oneorder@sweetshop.local', 'qwerty');
+        await loginPage.login(users.validUser.email, users.validUser.password);
 
         const dashboardPage = new DashboardPage(page);
         await expect(dashboardPage.dashboardHeader).toHaveText('Your Account');
-        await expect(dashboardPage.emailAddress).toHaveText('oneorder@sweetshop.local');
-
-        await dashboardPage.logout();
+        await expect(dashboardPage.emailAddress).toHaveText(users.validUser.email);
         
     });
 });

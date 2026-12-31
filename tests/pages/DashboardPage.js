@@ -22,7 +22,10 @@ class DashboardPage {
   }
 
   async logout() {
-    await this.logoutButton.click();
+    if (await this.logoutButton.isVisible()) {
+      await this.page.waitForLoadState('domcontentloaded');
+      await this.logoutButton.click();
+    }
   }
 }
 

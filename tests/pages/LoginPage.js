@@ -11,8 +11,24 @@ class LoginPage {
     this.loginButton = page.getByRole('button', { name: 'Login' });
   }
 
-  async login(email, password) {
+  async waitForLoginPage() {
     await this.page.waitForLoadState('domcontentloaded');
+
+    await this.emailInput.waitFor({
+      state: 'visible'
+    });
+
+    await this.passwordInput.waitFor({
+      state: 'visible'
+    });
+
+    await this.loginButton.waitFor({
+      state: 'visible'
+    });
+  }
+
+  async login(email, password) {
+    await this.waitForLoginPage();
     await this.emailInput.click();
     await this.emailInput.fill(email);
     await this.passwordInput.click();
